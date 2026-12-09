@@ -63,6 +63,8 @@
       <strong>Det du skriver.</strong> Begrunnelser når du demper et varsel, notater når du løser et
       varsel, rapportnotater og spørsmål til AI-assistenten sendes til serveren for å utføre funksjonen
       du ber om. Notater, rapporter og hendelsesloggen kan vises for andre innloggede operatører.
+      Du kan be AI-assistenten skrive et utkast til et notat eller en fullverdig rapport; utkastet
+      lagres først når du selv lagrer det, og en lagret rapport kan lastes ned som PDF.
     </li>
     <li>
       <strong>Handlinger.</strong> Når du demper eller løser et varsel, registreres handlingen i
@@ -74,6 +76,9 @@
       anleggets adgangssystem og vises bare for innloggede operatører. Brikke-ID tas aldri med når noe
       deles. Serveren beregner også hvor mye gass hver person trolig har pustet inn (eksponering per
       person), ut fra de faste målerne og hvor personen var. Det er et anslag, ikke en personlig måling.
+      En eksponeringsrapport som en operatør lagrer, inneholder navn, firma og beregnet eksponering for
+      personene den gjelder (dem over eller nær en grenseverdi, og dem som var nær en hendelse over
+      korttidsverdien), men aldri brikke-ID eller ansattnummer.
     </li>
     <li>
       <strong>Tekniske logger.</strong> Serververten logger hver forespørsel for drift og sikkerhet:
@@ -103,7 +108,7 @@
         </tr>
         <tr>
           <td>Følge opp og dokumentere varsler</td>
-          <td>Begrunnelser, notater, rapporter, handlinger i hendelsesloggen</td>
+          <td>Begrunnelser, notater, rapporter (også eksponeringsrapporter med navn, firma og beregnet eksponering), handlinger i hendelsesloggen</td>
           <td>Berettiget interesse (f) i forsvarlig oppfølging av sikkerheten i tunnelen</td>
         </tr>
         <tr>
@@ -141,7 +146,9 @@
     aktive varsler og trender, de lærte mønstrene, og utdrag fra dokumenter som er lastet opp i
     konsollen. Gjelder spørsmålet personer i tunnelen, sendes også navn, firma, sone og tidspunkter
     for dem som er eller har vært der i dag, og ved spørsmål om eksponering den beregnede eksponeringen
-    per person. Brikke-ID og ansattnummer sendes aldri. Hvis Anthropic ikke kan svare, sendes det samme til OpenAI i stedet. For at dokumentene
+    per person. Når du ber om et utkast til et notat eller en rapport, sendes fakta om varselet
+    (målinger, tider, forløp og notatene) til Anthropic, og for en eksponeringsrapport også navn, firma
+    og beregnet eksponering for personene i rapporten. Brikke-ID og ansattnummer sendes aldri. Hvis Anthropic ikke kan svare, sendes det samme til OpenAI i stedet. For at dokumentene
     skal kunne søkes i, sendes de også i sin helhet til OpenAI når de lastes opp. Anthropic og OpenAI
     behandler dataene som våre databehandlere. Data som sendes gjennom API-ene deres, brukes ikke til
     å trene modeller. Begge kan oppbevare forespørsler i inntil 30 dager for å avdekke misbruk, og
@@ -194,8 +201,9 @@
       slutter også å gjelde når serveren startes på nytt.
     </li>
     <li>
-      <strong>Samtaler med AI-assistenten</strong> lagres ikke på serveren. Samtalen ligger bare i appen
-      til du lukker den eller logger ut. Anthropic og OpenAI kan oppbevare forespørsler i inntil 30
+      <strong>Samtaler med AI-assistenten</strong> lagres ikke på serveren. I appen ligger samtalen
+      til du lukker den eller logger ut. I nettleseren lagres de siste 50 samtalene bare på enheten du
+      bruker, til du sletter dem eller logger ut. Anthropic og OpenAI kan oppbevare forespørsler i inntil 30
       dager for å avdekke misbruk (Anthropic inntil 2 år for forespørsler som flagges).
     </li>
     <li>
@@ -206,8 +214,9 @@
       <strong>Varsler med notater og begrunnelser, rapporter, hendelsesloggen og endrede grenser</strong>
       lagres på serverens disk hos Render i Frankfurt, slik at de ikke forsvinner når serveren startes på
       nytt. Det er et tak på antall, og de eldste slettes når taket er nådd: hendelsesloggen beholder de
-      siste 500 radene, rapportene de siste 1000 og varslene de siste 2000. Ellers lagres de til de
-      slettes etter en forespørsel (se under).
+      siste 500 radene, notatene de siste 1000, de fullverdige rapportene (med navn, firma og beregnet
+      eksponering i eksponeringsrapporter) de siste 500 og varslene de siste 2000. Ellers lagres de til de
+      slettes etter en forespørsel (se under). En rapport du laster ned som PDF, ligger der du lagrer den.
     </li>
     <li>
       <strong>Opplastede dokumenter</strong> lagres bare i serverens minne, med et tak på antall, og
