@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personvernerklæring – Tunnel – overvåking</title>
-<meta name="description" content="Personvernerklæring for Android-appen Tunnel – overvåking.">
+<meta name="description" content="Personvernerklæring for appen Tunnel – overvåking (Android og iPhone).">
 <style>
   :root {
     color-scheme: light;
@@ -35,10 +35,10 @@
 <main>
 <div class="card">
   <h1>Personvernerklæring – Tunnel – overvåking</h1>
-  <p class="meta">Sist oppdatert: 9. oktober 2026</p>
+  <p class="meta">Sist oppdatert: 9. desember 2026</p>
 
   <p>
-    Tunnel – overvåking er en Android-app for autoriserte operatører som følger med på sensorer i et
+    Tunnel – overvåking er en app for Android og iPhone for autoriserte operatører som følger med på sensorer i et
     tunnelanlegg – gass, støv, trafikk og klima. Appen viser varsler, trender og anleggets egen logg, og
     gir beslutningsstøtte. Denne erklæringen forklarer hvilke opplysninger appen behandler, hvorfor, på
     hvilket grunnlag, hvor lenge, og hvilke rettigheter du har.
@@ -124,13 +124,15 @@
 
   <h2>AI-assistenten</h2>
   <p>
-    Når du stiller AI-assistenten et spørsmål, sender serveren dette til OpenAI for å lage svaret:
+    Når du stiller AI-assistenten et spørsmål, sender serveren dette til Anthropic for å lage svaret:
     spørsmålet, de siste meldingene i samtalen, anleggets status, gjeldende sensorverdier og grenser,
     aktive varsler og trender, de lærte mønstrene, og utdrag fra dokumenter som er lastet opp i
-    konsollen. For at dokumentene skal kunne søkes i, sendes de også i sin helhet til OpenAI når de
-    lastes opp. OpenAI behandler dataene som vår databehandler. Data som sendes gjennom OpenAIs API
-    brukes ikke til å trene modeller, og OpenAI kan oppbevare forespørsler i inntil 30 dager for å
-    avdekke misbruk. Ikke skriv personopplysninger i spørsmålene eller i dokumenter du laster opp.
+    konsollen. Hvis Anthropic ikke kan svare, sendes det samme til OpenAI i stedet. For at dokumentene
+    skal kunne søkes i, sendes de også i sin helhet til OpenAI når de lastes opp. Anthropic og OpenAI
+    behandler dataene som våre databehandlere. Data som sendes gjennom API-ene deres, brukes ikke til
+    å trene modeller. Begge kan oppbevare forespørsler i inntil 30 dager for å avdekke misbruk, og
+    Anthropic kan oppbevare forespørsler som flagges for brudd på bruksreglene, i inntil 2 år. Ikke
+    skriv personopplysninger i spørsmålene eller i dokumenter du laster opp.
   </p>
   <p>
     AI-assistenten gir bare råd. Den tar ingen beslutninger og gjør ingen handlinger på egen hånd;
@@ -149,11 +151,15 @@
       i Frankfurt (EU). Render er et amerikansk selskap.
     </li>
     <li>
-      <strong>OpenAI</strong> lager svarene fra AI-assistenten. Forespørslene behandles i USA.
+      <strong>Anthropic</strong> lager svarene fra AI-assistenten. Forespørslene behandles i USA.
+    </li>
+    <li>
+      <strong>OpenAI</strong> svarer når Anthropic ikke kan, og gjør opplastede dokumenter søkbare.
+      Forespørslene behandles i USA.
     </li>
   </ul>
   <p>
-    Behandlingen hos begge reguleres av leverandørenes databehandleravtaler. Overføring til USA bygger
+    Behandlingen hos alle reguleres av leverandørenes databehandleravtaler. Overføring til USA bygger
     på EU–US Data Privacy Framework der leverandøren er sertifisert, og ellers på EUs standardavtaler
     (Standard Contractual Clauses) i databehandleravtalen. Du kan få en kopi av grunnlaget ved å
     kontakte oss. Vi selger ikke opplysninger og deler dem ikke med andre enn disse databehandlerne.
@@ -174,18 +180,23 @@
     </li>
     <li>
       <strong>Samtaler med AI-assistenten</strong> lagres ikke på serveren. Samtalen ligger bare i appen
-      til du lukker den eller logger ut. OpenAI kan oppbevare forespørsler i inntil 30 dager for å
-      avdekke misbruk.
+      til du lukker den eller logger ut. Anthropic og OpenAI kan oppbevare forespørsler i inntil 30
+      dager for å avdekke misbruk (Anthropic inntil 2 år for forespørsler som flagges).
     </li>
     <li>
       <strong>Rapporterte AI-svar</strong> lagres i serverens minne (de siste 200) og slettes når
       serveren startes på nytt. Loggen registrerer bare at en rapport kom inn, ikke innholdet.
     </li>
     <li>
-      <strong>Notater, begrunnelser, rapporter, hendelseslogg og opplastede dokumenter</strong> lagres i
-      testversjonen bare i serverens minne, med et tak på antall (de nyeste beholdes), og slettes når
-      serveren startes på nytt – i praksis ved hver ny versjon. Når varig lagring tas i bruk,
-      oppdateres denne erklæringen med konkrete lagringstider.
+      <strong>Varsler med notater og begrunnelser, rapporter, hendelsesloggen og endrede grenser</strong>
+      lagres på serverens disk hos Render i Frankfurt, slik at de ikke forsvinner når serveren startes på
+      nytt. Det er et tak på antall, og de eldste slettes når taket er nådd: hendelsesloggen beholder de
+      siste 500 radene, rapportene de siste 1000 og varslene de siste 2000. Ellers lagres de til de
+      slettes etter en forespørsel (se under).
+    </li>
+    <li>
+      <strong>Opplastede dokumenter</strong> lagres bare i serverens minne, med et tak på antall, og
+      slettes når serveren startes på nytt – i praksis ved hver ny versjon.
     </li>
     <li>
       <strong>Tekniske logger</strong> hos serververten slettes automatisk etter 7 dager.
@@ -210,9 +221,10 @@
   </p>
   <p>
     I testversjonen logger operatørene inn med en felles konto, så notater, begrunnelser og rapporter
-    er ikke knyttet til enkeltpersoner. En sletteforespørsel gjennomføres derfor ved at serverens minne
-    tømmes, slik at alle slike opplysninger slettes. Det som da gjenstår, slettes automatisk:
-    serververtens logger etter 7 dager og OpenAIs misbrukskopi etter inntil 30 dager. Innloggingen og
+    er ikke knyttet til enkeltpersoner. En sletteforespørsel gjennomføres derfor ved at det som er lagret
+    på serveren, slettes – både minnet og lagringsfila på disken – slik at alle slike opplysninger slettes.
+    Det som da gjenstår, slettes automatisk: serververtens logger etter 7 dager og AI-leverandørenes
+    misbrukskopi etter inntil 30 dager (hos Anthropic inntil 2 år for forespørsler som er flagget). Innloggingen og
     samtalen på enheten slettes når du logger ut, og alt på enheten slettes når du avinstallerer appen. Når appen får egne brukere per person, kan vi
     slette det som gjelder deg alene.
   </p>
