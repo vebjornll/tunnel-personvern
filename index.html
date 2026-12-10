@@ -35,7 +35,7 @@
 <main>
 <div class="card">
   <h1>Personvernerklæring – Tunnel – overvåking</h1>
-  <p class="meta">Sist oppdatert: 9. desember 2026</p>
+  <p class="meta">Sist oppdatert: 10. desember 2026</p>
 
   <p>
     Tunnel – overvåking er en app for Android og iPhone for autoriserte operatører som følger med på sensorer i et
@@ -64,7 +64,9 @@
       varsel, rapportnotater og spørsmål til AI-assistenten sendes til serveren for å utføre funksjonen
       du ber om. Notater, rapporter og hendelsesloggen kan vises for andre innloggede operatører.
       Du kan be AI-assistenten skrive et utkast til et notat eller en fullverdig rapport; utkastet
-      lagres først når du selv lagrer det, og en lagret rapport kan lastes ned som PDF.
+      lagres først når du selv lagrer det, og en lagret rapport kan lastes ned som PDF. Når du lagrer
+      en rapport, kan du skrive navn og rolle for den som har utarbeidet den. Det står i rapporten og
+      på PDF-en, og nettleseren husker det til neste rapport.
     </li>
     <li>
       <strong>Handlinger.</strong> Når du demper eller løser et varsel, registreres handlingen i
@@ -146,9 +148,11 @@
     aktive varsler og trender, de lærte mønstrene, og utdrag fra dokumenter som er lastet opp i
     konsollen. Gjelder spørsmålet personer i tunnelen, sendes også navn, firma, sone og tidspunkter
     for dem som er eller har vært der i dag, og ved spørsmål om eksponering den beregnede eksponeringen
-    per person. Når du ber om et utkast til et notat eller en rapport, sendes fakta om varselet
-    (målinger, tider, forløp og notatene) til Anthropic, og for en eksponeringsrapport også navn, firma
-    og beregnet eksponering for personene i rapporten. Brikke-ID og ansattnummer sendes aldri. Hvis Anthropic ikke kan svare, sendes det samme til OpenAI i stedet. For at dokumentene
+    per person. Når du ber om et utkast til et notat eller en rapport, sendes faktaene og tabellene i
+    rapporten (målinger, varsler, trender, tider, forløp og notatene) og det du eventuelt ber om å få
+    endret til Anthropic, og for en eksponeringsrapport også navn, firma og beregnet eksponering for
+    personene i rapporten. Navnet på den som har utarbeidet rapporten, sendes ikke. Brikke-ID og
+    ansattnummer sendes aldri. Hvis Anthropic ikke kan svare, sendes det samme til OpenAI i stedet. For at dokumentene
     skal kunne søkes i, sendes de også i sin helhet til OpenAI når de lastes opp. Anthropic og OpenAI
     behandler dataene som våre databehandlere. Data som sendes gjennom API-ene deres, brukes ikke til
     å trene modeller. Begge kan oppbevare forespørsler i inntil 30 dager for å avdekke misbruk, og
